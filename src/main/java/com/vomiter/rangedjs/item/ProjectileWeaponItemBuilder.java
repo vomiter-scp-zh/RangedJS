@@ -46,7 +46,6 @@ public abstract class ProjectileWeaponItemBuilder<
     /** 預設動畫（子類回傳 BOW 或 CROSSBOW） */
     protected abstract UseAnim defaultUseAnim();
 
-    /** 可選：若想要 repairIngredient 生效，這裡提供一個 hook */
     protected void applyRepairLogicIfNeeded(I item) {
     }
 
@@ -77,8 +76,8 @@ public abstract class ProjectileWeaponItemBuilder<
         if(FMLLoader.getDist().isClient()){
             registerClient(item);
         }
-
-        if (anim == null) anim = defaultUseAnim();
+        var behavior = kjs$getOrCreateBehavior();
+        if (behavior.anim == null) useAnimation(defaultUseAnim());
         for (var h : POST_CREATE_HOOKS) {
             h.accept(this, item, properties);
         }
